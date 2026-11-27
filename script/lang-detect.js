@@ -112,7 +112,7 @@
 			}
 
 			// --- Signal 5: Accept-Language header (best-effort, dev server only) ---
-			if (window.fetch) {
+			if (window.fetch && /^https?:$/.test(location.protocol)) {
 				fetch('api/accept-language', { cache: 'no-store' })
 					.then(function (r) { return r.ok ? r.json() : null; })
 					.then(function (d) {
