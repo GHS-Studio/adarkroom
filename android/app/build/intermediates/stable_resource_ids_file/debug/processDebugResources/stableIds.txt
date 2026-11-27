@@ -1,4 +1,0 @@
-com.vernawatson.ADarkRoom:style/Theme.ADarkRoom = 0x7f030000
-com.vernawatson.ADarkRoom:mipmap/ic_launcher_round = 0x7f010001
-com.vernawatson.ADarkRoom:string/app_name = 0x7f020000
-com.vernawatson.ADarkRoom:mipmap/ic_launcher = 0x7f010000
