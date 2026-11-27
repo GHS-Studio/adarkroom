@@ -30,7 +30,9 @@
 	<script src="lib/translate.js"></script>
 	
 	<script src="lang/langs.js"></script>
-	
+
+	<script src="script/lang-detect.js"></script>
+
 	<script>
 		// try to read "lang" param's from url
 		var lang = decodeURIComponent((new RegExp('[?|&]lang=' + '([^&;]+?)(&|#|;|$)').exec(location.search)||[,""])[1].replace(/\+/g, '%20'))||null;
