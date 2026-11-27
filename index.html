@@ -1,154 +1,59 @@
 <!DOCTYPE html>
-<html itemscope itemtype="https://schema.org/CreativeWork">
+<html lang="zh-CN">
 <head>
 	<meta charset="UTF-8"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"/>
-	<!--  
-		A Dark Room (v1.4)
-		==================
-		
-		A minimalist text adventure by Michael Townsend and all his friends.
-		Inspired by Candy Box (https://candybox2.github.io/candybox)
-		Contribute on GitHub! (https://github.com/doublespeakgames/adarkroom/)
-	-->
-	<title>A Dark Room</title>
-	<meta itemprop="description" name="description" property="og:description" content="A minimalist text adventure">
-	<meta itemprop="image" property="og:image" content="img/adr.png" />
-	<meta itemprop="name" property="og:title" content="A Dark Room" />
-	<link rel="shortcut icon" href="favicon.ico" />
-	<link rel="image_src" href="img/adr.png" />
-	<script src="lib/jquery.min.js"></script>
-	<script src="lib/jquery.color-2.1.2.min.js"></script>
-	<script src="lib/jquery.event.move.js"></script>
-	<script src="lib/jquery.event.swipe.js"></script>
-	<script src="lib/base64.js"></script>
-	<script src="lib/translate.js"></script>
-	
-	<script src="lang/langs.js"></script>
-
-	<script src="script/lang-detect.js"></script>
-
-	<script>
-		// try to read "lang" param's from url
-		var lang = decodeURIComponent((new RegExp('[?|&]lang=' + '([^&;]+?)(&|#|;|$)').exec(location.search)||[,""])[1].replace(/\+/g, '%20'))||null;
-		// if no language requested, try to read it from local storage
-		if(!lang){
-			try {
-				lang = localStorage.lang;
-			} catch(e) {}
-		}
-		// if a language different than english requested, load all translations
-		if(lang && lang != 'en'){
-			document.write('<script src="lang/'+lang+'/strings.js"><\/script>');
-			document.write('<link rel="stylesheet" type="text/css" href="lang/'+lang+'/main.css" \/>');
-		}
-	</script>
-	
-	<script src="script/Button.js"></script>
-	<script src="script/audioLibrary.js"></script>
-	<script src="script/audio.js"></script>
-	<script src="script/engine.js"></script>
-	<script src="script/state_manager.js"></script>
-	<script src="script/header.js"></script>
-	<script src="script/notifications.js"></script>
-	<script src="script/events.js"></script>
-	<script src="script/room.js"></script>
-	<script src="script/outside.js"></script>
-	<script src="script/world.js"></script>
-	<script src="script/path.js"></script>
-	<script src="script/ship.js"></script>
-  <script src="script/space.js"></script>
-  <script src="script/fabricator.js"></script>
-	<script src="script/prestige.js"></script>
-	<script src="script/scoring.js"></script>
-	<!-- Event modules -->
-	<script src="script/events/global.js"></script>
-	<script src="script/events/room.js"></script>
-	<script src="script/events/outside.js"></script>
-	<script src="script/events/encounters.js"></script>
-  <script src="script/events/setpieces.js"></script>
-  <script src="script/events/marketing.js"></script>
-	<script src="script/events/executioner.js"></script>
-	
-	<script type='text/javascript'>
-		var oldIE = false;
-	</script>
-	<!--[if lt IE 9]> 
-		<script type="text/javascript">oldIE = true;</script> 
-	<![endif]-->
-	
-	<link rel="stylesheet" type="text/css" href="css/main.css" />
-	<link rel="stylesheet" type="text/css" href="css/room.css" />
-	<link rel="stylesheet" type="text/css" href="css/outside.css" />
-	<link rel="stylesheet" type="text/css" href="css/path.css" />
-	<link rel="stylesheet" type="text/css" href="css/world.css" />
-	<link rel="stylesheet" type="text/css" href="css/ship.css" />
-  <link rel="stylesheet" type="text/css" href="css/space.css" />
-  <link rel="stylesheet" type="text/css" href="css/fabricator.css" />
-	
-	<script src="script/localization.js"></script>
-	
+	<title>蛊真人 · 逆光阴</title>
+	<meta name="description" content="根据《蛊真人》第一卷《魔性不改》改编的文字生存游戏。你从零开始，修行、炼蛊、搏杀，在方源也在的世界里活下去。"/>
+	<link rel="shortcut icon" href="favicon.ico"/>
+	<link rel="stylesheet" href="css/gu.css"/>
 </head>
 <body>
-	<div id="wrapper">
-		<div id="saveNotify"><script>document.write(_("saved."));</script></div>
-		<div id="content">
-			<div id="outerSlider">
-				<div id="main">
-					<div id="header"></div>
+<div id="app">
+	<header id="topbar">
+		<div class="brand">蛊真人<span>逆光阴</span></div>
+		<div id="dayline">第 1 天 · 春</div>
+		<div class="topbtns">
+			<button id="btn-save">存档</button>
+			<button id="btn-load">读档</button>
+			<button id="btn-reset">重开</button>
+		</div>
+	</header>
+
+	<main id="layout">
+		<section id="left">
+			<h3 class="panel-title">纪事</h3>
+			<div id="log"></div>
+		</section>
+
+		<section id="center">
+			<div id="story">
+				<h2 id="story-title">青茅山下，蛊道初开</h2>
+				<div id="story-text">
+					<p>人是万物之灵，蛊是天地之精。你与古月方源同处青茅山古月山寨，同一年开窍，同一天成为一转蛊师。</p>
+					<p>方源带着五百年的记忆重生了。他会照旧去抢、去骗、去杀人、去变强——而你，只是一个从零开始的普通蛊师。</p>
+					<p>采蛊、炼蛊、卖蛊、修炼、搏杀。活下去，然后一点点变强。</p>
 				</div>
 			</div>
-		</div>
-  </div>
-  <a class="logo" href="https://www.doublespeakgames.com" alt="doublespeak games" target="_blank">
-    <svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 41.75 32.84375" class="logo-icon">
-      <path d="m 18.024533,28.5722 c 2.532365,-2.243 5.064679,-4.4861 7.596993,-6.7292 4.907813,0 9.815625,0 14.723438,0 0,-6.8136 0,-13.6272 0,-20.4408 -12.976656,0 -25.953312,0 -38.9299676,0 0,6.8136 0,13.6272 0,20.4408 3.2917905,0 6.5835811,0 9.8753716,0 -0.643311,2.2431 -1.286622,4.4861 -1.9299604,6.7292 2.5323644,-2.243 5.0646784,-4.4861 7.5969924,-6.7292 0.999066,0 1.998131,0 2.997197,0 -0.643345,2.2431 -1.286691,4.4861 -1.930064,6.7292 z" style="stroke-width:1.0;fill:none;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none"></path>
-    </svg>
-  </a>
-	<script>
-		// Fit the fixed-width (920px) game layout to smaller / mobile viewports
-		// by scaling it uniformly. This keeps all hard-coded 700px slider
-		// animations and absolutely-positioned panels intact while making the
-		// whole game fit on a phone screen without horizontal scrolling.
-		(function () {
-			var DESIGN_W = 920; // #wrapper width (700) + left notifications padding (220)
-			var DESIGN_H = 720; // top padding (20) + #content height (700)
-			function fit() {
-				var wrapper = document.getElementById('wrapper');
-				if (!wrapper) { return; }
-				var vw = window.innerWidth || document.documentElement.clientWidth;
-				var scale = vw < DESIGN_W ? vw / DESIGN_W : 1;
-				var s = wrapper.style;
-				if (scale < 1) {
-					var scaledH = Math.ceil(DESIGN_H * scale);
-					var vh = window.innerHeight || document.documentElement.clientHeight;
-					// Center vertically when there is room, otherwise pin to the top
-					// and let the page scroll naturally.
-					var top = Math.max(0, Math.floor((vh - scaledH) / 2));
-					s.transform = 'scale(' + scale + ')';
-					s.transformOrigin = 'top left';
-					s.position = 'absolute';
-					s.left = '0px';
-					s.top = top + 'px';
-					s.margin = '0';
-					document.body.style.height = (scaledH + top) + 'px';
-					document.documentElement.classList.add('adr-mobile');
-				} else {
-					s.transform = '';
-					s.transformOrigin = '';
-					s.position = '';
-					s.left = '';
-					s.top = '';
-					s.margin = '';
-					document.body.style.height = '';
-					document.documentElement.classList.remove('adr-mobile');
-				}
-			}
-			window.addEventListener('load', fit);
-			window.addEventListener('resize', fit);
-			window.addEventListener('orientationchange', function () { setTimeout(fit, 250); });
-			fit();
-		})();
-	</script>
+			<div id="actions"></div>
+		</section>
+
+		<aside id="right">
+			<div class="panel" id="panel-self"></div>
+			<div class="panel" id="panel-aperture"></div>
+			<div class="panel" id="panel-inv"></div>
+			<div class="panel" id="panel-bag"></div>
+		</aside>
+	</main>
+
+	<div id="modal" class="hidden"><div id="modal-box"></div></div>
+	<div id="toast"></div>
+</div>
+
+<script src="script/gu/data.js"></script>
+<script src="script/gu/state.js"></script>
+<script src="script/gu/game.js"></script>
+<script src="script/gu/ui.js"></script>
+<script src="script/gu/main.js"></script>
 </body>
 </html>
