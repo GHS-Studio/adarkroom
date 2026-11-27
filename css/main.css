@@ -663,3 +663,41 @@ body.noMask #description {
 #dropMenu > div:hover {
 	text-decoration: underline;
 }
+
+/* ============================================================
+   Mobile / small-viewport adaptation
+   The whole game is a fixed 920px-wide layout. On smaller screens
+   an inline script scales #wrapper down to fit the viewport (see
+   index.html). The rules below clean up the surrounding behaviour
+   so the scaled page feels native on a phone.
+   ============================================================ */
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+html.adr-mobile,
+html.adr-mobile body {
+	width: 100%;
+	overflow-x: hidden;
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* Remove the 300ms tap delay and let swipe gestures feel instant */
+html.adr-mobile div.button,
+html.adr-mobile div.headerButton,
+html.adr-mobile .menu span {
+	touch-action: manipulation;
+}
+
+/* Keep the fixed logo / menu inside the safe area on notched phones */
+html.adr-mobile .logo {
+	left: max(10px, env(safe-area-inset-left));
+	bottom: max(0px, env(safe-area-inset-bottom));
+}
+
+html.adr-mobile .menu {
+	right: max(10px, env(safe-area-inset-right));
+	bottom: max(10px, env(safe-area-inset-bottom));
+}
