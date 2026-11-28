@@ -1112,11 +1112,29 @@ var Events = {
 		}
 
 		if(scene.textarea != null) {
-			var ta = $('<textarea>').val(scene.textarea).appendTo(desc);
+			var ta = $('<textarea>')
+				.val(scene.textarea)
+				.attr('autocapitalize', 'off')
+				.attr('autocorrect', 'off')
+				.attr('spellcheck', 'false')
+				.appendTo(desc);
 			if(scene.readonly) {
 				ta.attr('readonly', true);
 			}
-			Engine.autoSelect('#description textarea');
+			if(('ontouchstart' in window) || navigator.maxTouchPoints > 0) {
+				// Focusing a textarea programmatically on a touch device leaves
+				// it focused without a soft keyboard, so it can be selected but
+				// not edited. Let the user's tap do the focusing instead.
+				ta.on('click', function() {
+					if(this.readOnly) {
+						this.select();
+					} else {
+						this.focus();
+					}
+				});
+			} else {
+				Engine.autoSelect('#description textarea');
+			}
 		}
 
 		// Draw any loot

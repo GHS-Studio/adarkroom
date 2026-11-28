@@ -521,6 +521,8 @@ body.noMask .eventTitle:after {
 #description textarea {
 	width: 100%;
 	height: 225px;
+	-webkit-user-select: text;
+	user-select: text;
 }
 
 body.noMask #description {

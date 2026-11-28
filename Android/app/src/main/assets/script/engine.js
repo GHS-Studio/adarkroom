@@ -316,7 +316,6 @@
             text: [_('save this.')],
             textarea: Engine.export64(),
             onLoad: function() { Engine.event('progress', 'export'); },
-            readonly: true,
             buttons: {
               'done': {
                 text: _('got it'),

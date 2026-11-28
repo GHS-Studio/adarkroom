@@ -45,6 +45,11 @@ public class MainActivity extends Activity {
         settings.setBuiltInZoomControls(true);
         settings.setDisplayZoomControls(false);
 
+        // Ensure the WebView can take focus so text fields can open the keyboard.
+        webView.setFocusable(true);
+        webView.setFocusableInTouchMode(true);
+        webView.requestFocus(View.FOCUS_DOWN);
+
         // The Web Audio API stays suspended until a user gesture; resume it on touch.
         webView.setOnTouchListener(new View.OnTouchListener() {
             @Override
