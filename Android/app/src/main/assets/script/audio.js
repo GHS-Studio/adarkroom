@@ -215,10 +215,10 @@ var AudioEngine = {
                 resolve(AudioEngine.AUDIO_BUFFER_CACHE[src]);
             });
         } else {
-            var request = new Request(src);
-            return fetch(request).then(function (response) {
-                return response.arrayBuffer();
-            }).then(function (buffer) {
+            // Android WebView cannot fetch file:// URLs, so load the raw
+            // bytes with XMLHttpRequest instead (works for file:// assets
+            // once file access from file URLs is enabled).
+            return AudioEngine._loadAudioArrayBuffer(src).then(function (buffer) {
                 if (buffer.byteLength === 0) {
                     console.error('cannot load audio from ' + src);
                     return AudioEngine._getMissingAudioBuffer();
@@ -233,7 +233,10 @@ var AudioEngine = {
                 // decodeAudioData, so we need to fake it if we want to play
                 // audio immediately on first fetch
                 if (decodeAudioDataPromise) {
-                    return decodeAudioDataPromise;
+                    return decodeAudioDataPromise.then(function (decodedData) {
+                        AudioEngine.AUDIO_BUFFER_CACHE[src] = decodedData;
+                        return decodedData;
+                    });
                 } else {
                     return new Promise(function (resolve, reject) {
                         var fakePromiseId = setInterval(function() {
@@ -246,6 +249,25 @@ var AudioEngine = {
                 }
             });
         }
+    },
+    _loadAudioArrayBuffer: function (src) {
+        return new Promise(function (resolve, reject) {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', src, true);
+            xhr.responseType = 'arraybuffer';
+            xhr.onload = function () {
+                // file:// responses report status 0, which still means success
+                if (xhr.status === 200 || xhr.status === 0) {
+                    resolve(xhr.response || new ArrayBuffer(0));
+                } else {
+                    reject(new Error('cannot load audio from ' + src + ' (status ' + xhr.status + ')'));
+                }
+            };
+            xhr.onerror = function () {
+                reject(new Error('cannot load audio from ' + src));
+            };
+            xhr.send();
+        });
     },
     setBackgroundMusicVolume: function (volume, s) {
         if (AudioEngine._master == null) return;  // master may not be ready yet
